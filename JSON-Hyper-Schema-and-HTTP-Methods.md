@@ -1,5 +1,7 @@
 This page addresses the recent history and current state of identifying HTTP method usage in JSON Hyper-Schema.  This topic has produced a lot of confusion and concern recently, which has derailed several discussions on how to move forward.  In order to keep debates on Draft 06 and beyond focused, please read this history.
 
+**NOTE:** This is @handrews's viewpoint and does not necessarily represent a consensus among project members.
+
 _For discussions on adding/restoring the ability to explicitly specify all HTTP methods in JSON Hyper-Schema, please see [issue #73](https://github.com/json-schema-org/json-schema-spec/issues/73)._ 
 
 _For discussions on describing non-standard usage of HTTP methods, please see [issue #226](https://github.com/json-schema-org/json-schema-spec/issues/226)._
@@ -102,7 +104,7 @@ The only real effect of `"method"` for HTTP links in Draft 05 is to determine ho
 
 Over the course of the next few drafts, we want to produce a clear and comprehensive solution to all of these problems.  This is likely to include:
 
-* Separate description of URI variable input vs request body ([PR #179](https://github.com/json-schema-org/json-schema-spec/pull/179))
+* Separate description of URI variable input vs request body ([PR #228](https://github.com/json-schema-org/json-schema-spec/pull/179))
    * If this is done, `"method"` becomes superfluous, and may be removed (but see below about how to support method hints)
    * If there is a request body schema, it is used for HTTP POST
    * Otherwise, as with Draft 05's definition of "get" methods, any HTTP method may be used, although some may produce a 405 Not Supported.
