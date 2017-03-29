@@ -1,4 +1,4 @@
-_[**DISCLAIMER:** This is @handrews's view, and subject to debate and revision.  It will probably move to the web site as it gains acceptance.]_
+_[**DISCLAIMER:** This is @handrews's view, and subject to debate and revision.  It will probably move to the web site as it gains acceptance.  If it gains acceptance]_
 
 JSON Hyper-Schema provides mechanisms to describe links, but assumes a thorough understanding of hypermedia concepts on the part of the hyper-schema authors and consumers in order to use it correctly in an API.  The knowledge necessary to fully understand how to make use of hypermedia is scattered across many RFCs, some less obvious than others.  This page gathers the key points into a guide to understanding how to write and use JSON Hyper-Schema Link Description Objects (LDOs).
 
@@ -46,7 +46,9 @@ A single Hyper-Schema corresponds to a single _set of resources_ defined by the 
 
 An API description document describes all possible endpoints and operations of a finite set of _resource sets_.  This set of sets is generally closed and managed by some authority that controls the API.  Most API description systems focus primarily or entirely on HTTP, with syntax that will not work with any other protocol.
 
-While a Hyper-Schema document, or set of documents connected by `"$ref"`s, can be assembled to correspond to an API's set of resource sets, and therefore look somewhat like an API description document, there is no such grouping inherent in the Hyper-Schema format.  As a general-purpose media type, a Hyper-Schema document may be used outside of the sort of closed system that we normally think of as an API.  Hypermedia in general is intended for open-ended, dynamic sets of documents.
+While a Hyper-Schema document, or set of documents connected by `"$ref"`s, can be assembled to correspond to an API's set of resource sets, and therefore look somewhat like an API description document, there is no such grouping inherent in the Hyper-Schema format.  As a general-purpose media type, a Hyper-Schema document may be used outside of the sort of closed system that we normally think of as an API.
+
+Hypermedia in general is intended for open-ended, dynamic sets of documents, including conceptually open-ended dynamic APIs.  Such an API would not pre-define its boundaries, so a given client may only ever see the parts that it needs, without concern for what else may or may not be included.
 
 In contrast, API description systems always correspond to a well-defined API (set of resource sets), and therefore can also describe information such as authentication/authorization, which is an orthogonal concern to simply adding hypermedia controls to JSON.
 
