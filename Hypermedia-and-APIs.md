@@ -54,7 +54,7 @@ Hypermedia in general is intended for open-ended, dynamic sets of documents, inc
 
 In contrast, API description systems always correspond to a well-defined API (set of resource sets), and therefore can also describe information such as authentication/authorization, which is an orthogonal concern to simply adding hypermedia controls to JSON.
 
-Notably, the focus that API description systems put on operations allows them to describe link usage that does not correspond to standards such as [RFC 7231: HTTP Semantics](https://tools.ietf.org/html/rfc6570).  Hypermedia formats do not explicilty describe operations, _and therefore have no such capability_.
+Notably, the focus that API description systems put on operations allows them to describe link usage that does not correspond to standards such as [RFC 7231: HTTP Semantics](https://tools.ietf.org/html/rfc7231).  Hypermedia formats do not explicitly describe operations, _and therefore have no such capability_.
 
 ## Link and operation semantics
 
