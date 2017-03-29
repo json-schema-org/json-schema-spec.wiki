@@ -4,6 +4,8 @@ _[**DISCLAIMER:** This is @handrews's view, and subject to debate and revision. 
 
 JSON Hyper-Schema provides mechanisms to describe links, but assumes a thorough understanding of hypermedia concepts on the part of the hyper-schema authors and consumers in order to use it correctly in an API.  The knowledge necessary to fully understand how to make use of hypermedia is scattered across many RFCs, some less obvious than others.  This page gathers the key points into a guide to understanding how to write and use JSON Hyper-Schema Link Description Objects (LDOs).
 
+This page will not dwell on traditional descriptions of hypermedia systems, such whether and what kind of out-of-band information is necessary to understand the system.  There are numerous articles addressing hypermedia fundamentals.  The gap this page attempts to address is applying that to Hyper-Schema and other JSON-related technologies.
+
 ## Anatomy of a hyperlink
 
 As defined in [RFC 5988](https://tools.ietf.org/html/rfc5988), a link is "a link is a typed connection between two resources that are identified by Internationalised Resource Identifiers."  Links are directional, pointing from a _context_ resource to a _target_ resource.  The link's _relation_ IRI identifies the link's type.  (Note: Since Hyper-Schema does not currently address IRIs, this document will primarily discuss URIs, but the principles remain the same.)
