@@ -40,7 +40,7 @@ This sort of restriction should be conveyed by the link's semantics.  We will go
 
 ## API descriptions and operations
 
-It's worth taking a slight digression here into API description systems such as OpenAPI, RAML, Hydra, etc.  While hypermedia formats work in terms of _links and resources_, API description systems focus on _operations and endpoints_, including the various possible responses to each operation.
+It's worth taking a slight digression here into API description systems such as OpenAPI, RAML, etc.  While hypermedia formats work in terms of _links and resources_, API description systems focus on _operations and endpoints_, including the various possible responses to each operation.
 
 A single Hyper-Schema corresponds to a single _set of resources_ defined by the possible expansions of its "self" link's [URI Template](https://tools.ietf.org/html/rfc6570).
 
