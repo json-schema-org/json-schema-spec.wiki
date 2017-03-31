@@ -2,11 +2,7 @@
 
 It looks like `"method"` may be deleted in draft-wright-json-schema-hyperschema-01, a.k.a. Draft 06.  If that happens, this page will be updated to cover how things are intended to work without `"method"`.  The current text describes what we had been planning for Draft 06 until encountering more problems with `"method"` during the final pre-publication review.
 
-------
-
-This page addresses the recent history and current state of identifying HTTP method usage in JSON Hyper-Schema.  This topic has produced a lot of confusion and concern recently, which has derailed several discussions on how to move forward.  In order to keep debates on Draft 06 and beyond focused, please read this history.
-
-**NOTE:** This is @handrews's viewpoint and does not necessarily represent a consensus among project members.
+*Note that you can still use `"method"` as an extension keyword*, since conforming JSON Hyper-Schema implementations will just ignore it.  Using either `"method"` or [`"allow"`](https://github.com/json-schema-org/json-schema-spec/issues/73) as an extension keyword is the preferred way to statically document exact HTTP usage until an official way can be decided upon.
 
 _For discussions on adding/restoring the ability to explicitly specify all HTTP methods in JSON Hyper-Schema, please see [issue #73](https://github.com/json-schema-org/json-schema-spec/issues/73)._ 
 
@@ -14,6 +10,11 @@ _For discussions on describing non-standard usage of HTTP methods, please see [i
 
 _Please **do not** derail other issues or PRs with these topics!_
 
+------
+
+This page addresses the recent history and current state of identifying HTTP method usage in JSON Hyper-Schema.  This topic has produced a lot of confusion and concern recently, which has derailed several discussions on how to move forward.  In order to keep debates on Draft 06 and beyond focused, please read this history.
+
+**NOTE:** This is @handrews's viewpoint and does not necessarily represent a consensus among project members.
 
 ## JSON Hyper-Schema and HTML forms
 
