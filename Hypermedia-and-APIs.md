@@ -46,19 +46,25 @@ This sort of restriction should be conveyed by the link's semantics.  We will go
 
 ## API descriptions and operations
 
-It's worth taking a slight digression here into API description systems such as OpenAPI, RAML, etc.  While hypermedia formats work in terms of _links and resources_, API description systems focus on _operations and endpoints_, including the various possible responses to each operation.
+It's worth taking a slight digression here into API description systems such as OpenAPI, RAML, etc.
 
-A single Hyper-Schema corresponds to a single _set of resources_ defined by the possible expansions of its "self" link's [URI Template](https://tools.ietf.org/html/rfc6570).
+A single JSON Hyper-Schema corresponds to a single _resource set_ defined by the possible expansions of its "self" link's [URI Template](https://tools.ietf.org/html/rfc6570).  The combination of a JHS and an associated JSON instance function as a hypermedia representation of a single resource.
 
 An API description document describes all possible endpoints and operations of a finite set of _resource sets_.  This set of sets is generally closed and managed by some authority that controls the API.  Most API description systems focus primarily or entirely on HTTP, with syntax that will not work with any other protocol.
 
-While a Hyper-Schema document, or set of documents connected by `"$ref"`s, can be assembled to correspond to an API's set of resource sets, and therefore look somewhat like an API description document, there is no such grouping inherent in the Hyper-Schema format.  As a general-purpose media type, a Hyper-Schema document may be used outside of the sort of closed system that we normally think of as an API.
+Hypermedia formats work in terms of _links and resources_, and form open-ended systems of interconnected documents.  They are used to represent resources in a hypermedia API, but do not correspond to an entire API.  (Unless, of course, there is a resource representing the entire API.)  While humans may perceive boundaries grouping hypermedia documents into "an API" or "a web site", these are not inherent in the formats themselves.
 
-Hypermedia in general is intended for open-ended, dynamic sets of documents, including conceptually open-ended dynamic APIs.  Such an API would not pre-define its boundaries, so a given client may only ever see the parts that it needs, without concern for what else may or may not be included.
-
-In contrast, API description systems always correspond to a well-defined API (set of resource sets), and therefore can also describe information such as authentication/authorization, which is an orthogonal concern to simply adding hypermedia controls to JSON.
+API description systems focus on _operations and endpoints_ in a closed set of _resource sets_, including the various possible responses to each operation.  They are intended to statically document and in some cases generate client code for an entire API.
 
 Notably, the focus that API description systems put on operations allows them to describe link usage that does not correspond to standards such as [RFC 7231: HTTP Semantics](https://tools.ietf.org/html/rfc7231).  Hypermedia formats do not explicitly describe operations, _and therefore have no such capability_.
+
+### JSON Hyper-Schema drafts and API description
+
+Hyper-Schema [draft-luff-json-hyper-schema-00](https://tools.ietf.org/html/draft-luff-json-hyper-schema-00), a.k.a. Draft 04, [made changes to "method"](https://github.com/json-schema-org/json-schema-spec/wiki/JSON-Hyper-Schema-and-HTTP-Methods) that made it more operation-oriented than the drafts that preceded and followed it.  Since Draft 04 became the de-facto standard in the more than three year gap before [draft-wright-json-schema-hyperschema-00](https://tools.ietf.org/html/draft-wright-json-schema-hyperschema-00) (a.k.a. Draft 05), this has caused many Hyper-Schema users to view JHS as an API description system.
+
+Draft 04 is the only JHS draft that used `"method"` to directly specify HTTP methods.  This meant that multiple LDOs were necessary to describe multiple HTTP operations on the same link.  LDOs became operation descriptions instead of true link descriptions.
+
+This had a secondary effect of encouraging Hyper-Schema authors to treat `"targetSchema"` as the schema for the operation's response, even though it is defined to describe the target resource's representation in all drafts of JSON Hyper-Schema.  A given operation's response may or may not match the target's representation, but in all cases the only authoritative schema for an operation's response is the one provided in the response.
 
 ## Link and operation semantics
 
