@@ -2,9 +2,9 @@
 
 _[**DISCLAIMER:** This is @handrews's view, and subject to debate and revision.  It will probably move to the web site as it gains acceptance.  If it gains acceptance]_
 
-JSON Hyper-Schema provides mechanisms to describe links, but assumes a thorough understanding of hypermedia concepts on the part of the hyper-schema authors and consumers in order to use it correctly in an API.  The knowledge necessary to fully understand how to make use of hypermedia is scattered across many RFCs, some less obvious than others.  This page gathers the key points into a guide to understanding how to write and use JSON Hyper-Schema Link Description Objects (LDOs).
+JSON Hyper-Schema (**JHS**) provides mechanisms to describe links, but assumes a thorough understanding of hypermedia concepts on the part of the hyper-schema authors and consumers in order to use it correctly in an API.  The knowledge necessary to fully understand how to make use of hypermedia is scattered across many RFCs, some less obvious than others.  This page gathers the key points into a guide to understanding how to write and use JSON Hyper-Schema Link Description Objects (LDOs).
 
-This page will not dwell on traditional descriptions of hypermedia systems, such whether and what kind of out-of-band information is necessary to understand the system.  There are numerous articles addressing hypermedia fundamentals.  The gap this page attempts to address is applying that to Hyper-Schema and other JSON-related technologies.
+True hypermedia systems [concentrate](http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-742) out-of-band knowledge in shared [vocabularies](http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven#comment-729).  This page will not delve into that aspect of hypermedia in detail, as it is covered in many other places.  The focus here is to explain how to use JHS as a media type in a proper hypermedia system, and what implications that has for the role of JSH in API design.
 
 ## Anatomy of a hyperlink
 
@@ -14,13 +14,15 @@ These three IRIs/URIs (context, target, and relation) are the minimal elements n
 
 Presentation metadata is more or less irrelevant to link semantics.  Fields such as `"title"` may clarify the link's semantics for humans, but are not expected to be parsed or analyzed by automated systems.
 
-Target hints are hints because only the target resource itself can provide authoritative information about its representation.  Despite being non-authoritative, target hints are often useful shortcuts for content negotiation and other things that, in an HTTP system, might require a HEAD or OPTIONS request to be issued first.  However, requests that depend on target hints may fail or produce an undexpected response at runtime.
+Target hints are hints because only the target resource itself can provide authoritative information about its representation.  Despite being non-authoritative, target hints are often useful shortcuts for content negotiation and other things that, in an HTTP system, might require a HEAD or OPTIONS request to be issued first.  However, requests that depend on target hints may fail or produce an unexpected response at runtime.
 
 
 
 ## Links vs operations
 
 There is an important and often-overlooked distinction between ***links*** (which express a relationship between two entities) and ***operations*** (the set of possible interactions that a client currently examining the context resource can have via the link with the target resource).
+
+In a hypermedia system, links are explicitly defined, while operations are implied by link relations, URI schemes, and any protocol indicated by the URI scheme.  Additionally, in JHS, the `"submissionSchema"` keyword is necessary to enable operations with the semantics of the target resource processing arbitrary data.  For other operations, `"targetSchema"` may provide advisory information, but unlike with `"submissionSchema"`, its absence does not imply any restriction on available operations.
 
 ### Remote vs local operations
 
