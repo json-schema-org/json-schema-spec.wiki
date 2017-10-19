@@ -1,3 +1,7 @@
+# THIS PAGE IS OUTDATED
+
+_Hyper-Schema draft-07 is intended to stand on its own without needing this level of explanation._
+
 ***Collecting feedback in issue [#287](https://github.com/json-schema-org/json-schema-spec/issues/287)***
 
 _[**DISCLAIMER:** This is @handrews's view, and subject to debate and revision.  It will probably move to the web site as it gains acceptance.  If it gains acceptance]_
