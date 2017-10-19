@@ -1,4 +1,6 @@
-***THIS IS SOMEWHAT OBSOLETE NOW***
+# THIS PAGE IS OUTDATED
+
+_Even what it says about draft-06 is incorrect, although the historical discussion of how `method` changed over time may still be of theoretical interest_
 
 It looks like `"method"` may be deleted in draft-wright-json-schema-hyperschema-01, a.k.a. Draft 06.  If that happens, this page will be updated to cover how things are intended to work without `"method"`.  The current text describes what we had been planning for Draft 06 until encountering more problems with `"method"` during the final pre-publication review.
 
