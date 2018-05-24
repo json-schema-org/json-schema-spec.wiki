@@ -2,10 +2,11 @@ When dealing with classifications of items to categories, note the distinction o
 
 ## Types of taxonomy relationships
 
-Associating an instance as a member of a group is done one of two ways:
+In JSON Schema, we can classify an instance as a member of a category in one of two ways:
 
-0. Sets - A JSON schema that identifies a set of JSON documents, where any JSON document that validates against the schema is a member of the set, even if the data has no semantic value or makes no sense.
-0. Profiles - A JSON document has a profile only when explicitly indicated as such. A profile may additionally contain restrictions on what data the JSON document may have.
+0. Sets - Every JSON Schema has an associated _set of valid instances_, the set of all JSON documents that are valid against the schema. In the case of `true` or `{}`, this is the same as the set of all JSON documents. In the case of `false` or `{not:{}}` or `{type:[]}`, this is an empty set.
+0 Collections - A collection is a closed set of documents. The collection defines which documents are a part of its collection. This is a similar behavior to _profiles_ below.
+0. Profiles - A profile is a set of documents with a _profile_ relationship to the profile. A JSON document has a profile only when explicitly indicated as such. A profile may additionally contain restrictions on what data the JSON document may have. That is, documents are only part of the profile when they say they are out-of-bounds.
 
 These forms of association exhibit different behaviors.
 
