@@ -14,7 +14,7 @@ However, there's several alternatives that could be applied together to resolve 
 
 * Versions of keywords that support multiple language-tagged strings.
 
-For example, allow "title" to be an object, with language tags as keys.
+For example, a validation schema might link to an annotation-only schema, that has "title" as an object, with language tags as keys.
 
 ## Prior art
 
