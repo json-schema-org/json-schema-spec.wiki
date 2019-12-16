@@ -50,7 +50,7 @@ In short, data consistency is tested by actually exercising the intended action.
 
 ## I/O bound tests vs. compute-bound tests
 
-Excluding data consistency tests has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
+An important performance characteristic of JSON Schema validation is that it can be tested synchronously, without relying on I/O such as networking or filesystem. Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
 
 Not all data consistency tests rely on I/O, however. Many applications simply wish to test that an ID is defined in another part of the same document. Even though this case would be compute-bound, it is still outside the scope of JSON Schema validation for several reasons:
 
