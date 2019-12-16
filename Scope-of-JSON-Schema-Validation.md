@@ -9,6 +9,10 @@ In the simplest form, a state machine consumes each character of a document. At 
 
 However, there may be multiple ways to encode the same data, from the standpoint of the application. For example, JavaScript can encode the truthy boolean as either `true` or `TRUE`; there is usually no difference at execution time. If the application developer wises to express a preference for one or the other, this may be tested with a linter.
 
+JSON only permits the lowercase form. However, besides whitespace differences allowed within objects and arrays, there are also multiple ways to encode strings and numbers. Strings may use UTF-16 escapes: `"A"` and `"\u0041"` represent the same string, according to JSON and the JSON Schema data model.
+
+JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, these would be the same. This would instead be a task for a linter.
+
 
 # Types of Validation
 
@@ -17,6 +21,8 @@ Validation ensures that the document (including its data) is in a form suitable 
 Syntactic validation ensures that the document parser can reach the end of the document fully and unambiguously able to understand its syntax.
 
 Semantic Validation ensures that the data within the document is within the boundaries that the application will understand.
+
+Since JSON Schema only operates on a valid JSON document, syntactic validation is implicitly part of JSON Schema validation.
 
 
 # Types of Semantic Validation
