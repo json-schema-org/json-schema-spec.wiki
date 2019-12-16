@@ -47,10 +47,16 @@ There's multiple ways to verify data consistency: far too many mechanisms to inc
 
 In short, data consistency is tested by actually exercising the intended action. For looking up a user, you must actually query the users database. For testing an email address, you must actually send an email.
 
+## Inference
 
-## I/O bound tests vs. compute-bound tests
+The primary job of an inference engine is to determine additional data about a resource based on what is known. Inference typically has some way to perform validation, which checks that there are no contradictions between pieces of data. For example, an assertion that a resource cannot be both a Cat and a Dog.
 
-An important performance characteristic of JSON Schema validation is that it can be tested synchronously, without relying on I/O such as networking or filesystem. Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
+It is the type used by RDF Schema and RDF's OWL.
+
+
+# I/O-heavy tests vs. compute-heavy tests
+
+An important performance characteristic of JSON Schema validation is that it can be tested synchronously, without relying on I/O (such as networking or filesystem). Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
 
 Not all data consistency tests rely on I/O, however. Many applications simply wish to test that an ID is defined in another part of the same document. Even though this case would be compute-bound, it is still outside the scope of JSON Schema validation for several reasons:
 
@@ -58,14 +64,8 @@ Not all data consistency tests rely on I/O, however. Many applications simply wi
 
 2. Supporting all the different ways that people can implement same-document references would still be extremely complicated. This is functionality best left to an actual scripting language (like Lua or ECMAScript), rather than re-designing a new language in JSON.
 
-3. JSON Schema should not express a preference on the best way to validate references to data. And the mere existence of keyword may encourage people to change the structure of their JSON documents to be able to use it. It would be unfortunate if an application started embedding more data into JSON documents, because JSON Schema only supported compute-bound tests and not I/O-bound tests.
+3. JSON Schema should not express a preference on the best way to validate references to data. And the mere existence of keyword may encourage people to change the structure of their JSON documents to be able to use it. It would be unfortunate if an application started embedding more data into JSON documents, because JSON Schema only supported compute tests and not I/O-dependent tests.
 
-
-## Inference
-
-The primary job of an inference engine is to determine additional data about a resource based on what is known. Inference typically has some way to perform validation, which checks that there are no contradictions between pieces of data. For example, an assertion that a resource cannot be both a Cat and a Dog.
-
-It is the type used by RDF Schema and RDF's OWL.
 
 # Context
 
