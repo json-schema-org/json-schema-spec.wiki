@@ -7,11 +7,9 @@ Across the range of documents that can possibly be parsed, there's a variety of 
 
 In the simplest form, a state machine consumes each character of a document. At the end of the document, the state of the parser will provide the application with the data necessary for it to do its job. If there were no errors—no illegal characters encountered—the document is considered _valid_.
 
-However, there may be multiple ways to encode the same data, from the standpoint of the application. For example, JavaScript can encode the truthy boolean as either `true` or `TRUE`; there is usually no difference at execution time. If the application developer wises to express a preference for one or the other, this may be tested with a linter.
+However, there may be multiple ways to encode the same data, from the standpoint of the application. For example, JavaScript and JSON can encode strings multiple different ways, for example, `"A"` and `"\u0041"` form the same string, there is no difference to the running application (unless the application is introspecting its own source code—not recommended). If the application developer wises to express a preference for one or the other, this may be tested with a linter.
 
-JSON only permits the lowercase form. However, besides whitespace differences allowed within objects and arrays, there are also multiple ways to encode strings and numbers. Strings may use UTF-16 escapes: `"A"` and `"\u0041"` represent the same string, according to JSON and the JSON Schema data model.
-
-JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, these would be the same. This would instead be a task for a linter.
+JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, the data is the same. This would instead be a task for a linter.
 
 
 # Types of Validation
@@ -49,11 +47,25 @@ There's multiple ways to verify data consistency: far too many mechanisms to inc
 
 In short, data consistency is tested by actually exercising the intended action. For looking up a user, you must actually query the users database. For testing an email address, you must actually send an email.
 
+
+## I/O bound tests vs. compute-bound tests
+
+Excluding data consistency tests has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
+
+Not all data consistency tests rely on I/O, however. Many applications simply wish to test that an ID is defined in another part of the same document. Even though this case would be compute-bound, it is still outside the scope of JSON Schema validation for several reasons:
+
+1. JSON Schema validation does not assume that the entire JSON document must be buffered in memory. JSON Schema validation is designed to be compatible with streaming parsers, that retain a limited state.
+
+2. Supporting all the different ways that people can implement same-document references would still be extremely complicated. This is functionality best left to an actual scripting language (like Lua or ECMAScript), rather than re-designing a new language in JSON.
+
+3. JSON Schema should not express a preference on the best way to validate references to data. And the mere existence of keyword may encourage people to change the structure of their JSON documents to be able to use it. It would be unfortunate if an application started embedding more data into JSON documents, because JSON Schema only supported compute-bound tests and not I/O-bound tests.
+
+
 ## Inference
 
-The primary job of an inference engine is to determine additional data about a resource based on what is known. Inference typically has some way to perform validation, which checks that there are no contradictions between pieces of data. For example, a resource cannot be both a Cat and a Dog.
+The primary job of an inference engine is to determine additional data about a resource based on what is known. Inference typically has some way to perform validation, which checks that there are no contradictions between pieces of data. For example, an assertion that a resource cannot be both a Cat and a Dog.
 
-It is the type used by RDF Schema.
+It is the type used by RDF Schema and RDF's OWL.
 
 # Context
 
