@@ -56,7 +56,7 @@ It is the type used by RDF Schema and RDF's OWL.
 
 # I/O-heavy tests vs. compute-heavy tests
 
-An important performance characteristic of JSON Schema validation is that it can be tested synchronously, without relying on I/O (such as networking or filesystem). Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
+An important performance characteristic of JSON Schema validation is that it can be tested without relying on compute-blocking I/O operations (such as networking or filesystem). Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
 
 Not all data consistency tests rely on I/O, however. Many applications simply wish to test that an ID is defined in another part of the same document. Even though this case would be compute-bound, it is still outside the scope of JSON Schema validation for several reasons:
 
@@ -87,6 +87,7 @@ Related article: https://martinfowler.com/bliki/CQRS.html
 
 # Annotations
 
-JSON Schema can still be used to declare relationships between data; verifying that the data is consistent falls outside the scope of a typical validator, and onto applications that must look for and process declared data relationships.
+JSON Schema can still be used to declare relationships between data; and if the document passes JSON Schema validation, then applications can opt-into performing additional tests based on the declared relationships in the data.
 
-For example, a form generation library might look at a "range" property, and use it to auto-complete usernames from the database of legal names.
+For example, a form generation library might look at a "range" property, and use it to auto-complete usernames from the database of legal names, and not permit form submission until it verifies the username actually exists.
+
