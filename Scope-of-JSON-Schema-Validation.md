@@ -3,13 +3,19 @@ This page fleshes out some of the considerations on what is in scope for JSON Sc
 
 # Validation vs. linting
 
-Across the range of documents that can possibly be parsed, there's a variety of passes that may need to be done over the document in order to parse it for information.
+Depending on the kind of document language, there's a variety of passes that may need to be done over the document in order to parse it for information.
 
-In the simplest form, a state machine consumes each character of a document. At the end of the document, the state of the parser will provide the application with the data necessary for it to do its job. If there were no errors—no illegal characters encountered—the document is considered _valid_.
+More complicated parsers may have different passes such as tokenizers and lexers. Simpler parsers will be a mere state machine, that consumes each byte of the document in sequence, and changes the state of the machine to both record or emit the data encountered so far, as well as prepare to handle the next character. JSON can be read with a mere state machine, requiring no lookaheads or ambiguous states.
+
+If there were no errors—no illegal characters encountered—the document is considered _valid_.
 
 However, there may be multiple ways to encode the same data, from the standpoint of the application. For example, JavaScript and JSON can encode strings multiple different ways, for example, `"A"` and `"\u0041"` form the same string, there is no difference to the running application (unless the application is introspecting its own source code—not recommended). If the application developer wises to express a preference for one or the other, this may be tested with a linter.
 
-JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, the data is the same. This would instead be a task for a linter.
+It is entirely the intention of JSON to allow multiple different ways of encoding the same data, and for these different encodings to be processed by the recipient application exactly the same way.
+
+In some cases, this is necessary for application security. For example, you can backslash escape the slash character. This allows you to safely embed JSON inside `text/html`, by making it impossible to write a sequence that looks like a closing tag such as `</script>`—since it would be encoded as `<\/script>`.
+
+JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, the data is the same. If you need to test for how JSON is written (for example, to ensure that output is obfuscated to not look like valid HTML), this is instead a task for a linter.
 
 
 # Types of Validation
