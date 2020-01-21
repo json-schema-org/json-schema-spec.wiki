@@ -33,8 +33,6 @@ Since JSON Schema only operates on a valid JSON document, syntactic validation i
 
 ## Structural
 
-I believe this term was invented by JSON Schema.
-
 In short, structural validation is concerned with describing the very most limits on what a document must conform to, including values that might become sensible in the future. For example, Elbonia is not a country right now, but it's feasible that a country named Elbonia could form some time in the future. Therefore, it would not make sense to hard-code a list of countries as part of structural validation.
 
 Formally, structural validation is concerned with placing assertions on a single value. For example, "Value is greater than zero", "Value is an array", "Value is nonempty", or "Value has property with key `name`".
