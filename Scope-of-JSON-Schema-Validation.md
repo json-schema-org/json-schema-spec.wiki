@@ -7,9 +7,9 @@ Depending on the kind of document language, there's a variety of passes that may
 
 More complicated parsers may have different passes such as tokenizers and lexers. Simpler parsers will be a mere state machine, that consumes each byte of the document in sequence, and changes the state of the machine to both record or emit the data encountered so far, as well as prepare to handle the next character. JSON can be read with a mere state machine, requiring no lookaheads or ambiguous states.
 
-If there were no errors—no illegal characters encountered—the document is considered _valid_.
+If there were no errors—no illegal characters encountered—the document is considered _well formed_.
 
-However, there may be multiple ways to encode the same data, from the standpoint of the application. For example, JavaScript and JSON can encode strings multiple different ways, for example, `"A"` and `"\u0041"` form the same string, there is no difference to the running application (unless the application is introspecting its own source code—not recommended). If the application developer wises to express a preference for one or the other, this may be tested with a linter.
+However, there may be multiple ways to encode the same data, from the standpoint of the application. For example, JavaScript and JSON can encode strings multiple different ways, for example, `"A"` and `"\u0041"` form the same string; there is no difference to the running application (unless the application is introspecting its own source code—not recommended). If the application developer wises to express a preference for one or the other, this may be tested with a linter.
 
 It is entirely the intention of JSON to allow multiple different ways of encoding the same data, and for these different encodings to be processed by the recipient application exactly the same way.
 
@@ -22,11 +22,19 @@ JSON Schema does not offer a way to distinguish or require one form or the other
 
 Validation ensures that the document (including its data) is in a form suitable for consumption by the application. It can be broken down into two broad categories:
 
-Syntactic validation ensures that the document parser can reach the end of the document fully and unambiguously able to understand its syntax.
+Syntactic validation ensures that the document parser can reach the end of the document fully and unambiguously able to understand its syntax. A document that conforms to the generic JSON syntax is considered _well formed_.
 
-Semantic Validation ensures that the data within the document is within the boundaries that the application will understand.
+Semantic Validation ensures that the data within the document is within the boundaries that the application will understand. A document whose data meets the desired requirements is considered _valid_.
 
 Since JSON Schema only operates on a valid JSON document, syntactic validation is implicitly part of JSON Schema validation.
+
+## Overlap of well-formed and valid
+
+If you have many constraints on data, and your application requires a valid document (and not merely a well formed one), then it is sometimes possible to write the parser to do validation _during_ parsing.
+
+For example, a "coordinate" property may require an array with exactly two numbers, representing longitude and latitude. In this case, a JSON Schema aware parser may reject a string with a message such as "Unexpected double quote on line 2 character 20; expecting an array", as if it were an illegal character.
+
+In this case, there is little runtime distinction between being well-formed and valid. There is an academic distinction, the parser must still be a full JSON parser that can accommodate object keys appearing in any order; but it is one that can terminate parsing as soon as it knows the output will not be valid.
 
 
 # Types of Semantic Validation
@@ -40,7 +48,7 @@ Formally, structural validation is concerned with placing assertions on a single
 
 ## Consistency
 
-Consistency validation ensures that references between data make sense. For example, "Value is an ID string found in the users database", "Value A is less than value B", or "Value is an ID number that must be distinct from other ID numbers".
+Consistency validation ensures that references between data makes sense. For example, "Value is an ID string found in the users database", "Value A is less than value B", or "Value is an ID number that must be distinct from other ID numbers".
 
 There's multiple ways to verify data consistency: far too many mechanisms to incorporate into JSON Schema. Validating data consistency may involve:
 
@@ -58,7 +66,7 @@ The primary job of an inference engine is to determine additional data about a r
 It is the type used by RDF Schema and RDF's OWL.
 
 
-# I/O-heavy tests vs. compute-heavy tests
+# I/O-dependent tests vs. compute-heavy tests
 
 An important performance characteristic of JSON Schema validation is that it can be tested without relying on compute-blocking I/O operations (such as networking or filesystem). Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
 
@@ -85,9 +93,10 @@ This is a warranted feature in JSON Schema because there is always going to be d
  
 ## RPC
 
-RPC calls for data update and retrieval are one case where the same resource might have different schemas applied to it at different points in its life-cycle. At creation time, the resource might exclude an ID, since it is to be assigned by the server. But for updates, an ID might be mandatory, so the server knows which document in the collection to update. These technically call for two separate schemas.
+RPC calls for data update and retrieval are one case where the same resource might have different schemas applied to it at different points in its life-cycle. At creation time, the resource might exclude an ID, since it is to be assigned by the server. But for updates, an ID might be mandatory, so that the server knows which document in the collection to update. These technically call for two separate schemas.
 
 Related article: https://martinfowler.com/bliki/CQRS.html
+
 
 # Annotations
 
