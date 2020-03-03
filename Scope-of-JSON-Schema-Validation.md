@@ -5,7 +5,7 @@ This page fleshes out some of the considerations on what is in scope for JSON Sc
 
 Depending on the kind of document language, there's a variety of passes that may need to be done over the document in order to parse it for information.
 
-More complicated parsers may have different passes such as tokenizers and lexers. Simpler parsers will be a mere state machine, that consumes each byte of the document in sequence, and changes the state of the machine to both record or emit the data encountered so far, as well as prepare to handle the next character. JSON can be read with a mere state machine, requiring no lookaheads or ambiguous states.
+More complicated parsers may have different passes such as tokenizers and lexers. Simpler parsers will be a mere state machine, that consumes each byte of the document in sequence, and advances the machine to record/emit the data encountered so far, as well as prepare for the next character. JSON can be read with a mere state machine, requiring no lookaheads or ambiguous states.
 
 If there were no errors—no illegal characters encountered—the document is considered _well formed_.
 
@@ -26,13 +26,13 @@ Syntactic validation ensures that the document parser can reach the end of the d
 
 Semantic Validation ensures that the data within the document is within the boundaries that the application will understand. A document whose data meets the desired requirements is considered _valid_.
 
-Since JSON Schema only operates on a valid JSON document, syntactic validation is implicitly part of JSON Schema validation.
+Since JSON Schema only operates on a well-formed JSON document, syntactic validation is implicitly part of JSON Schema validation.
 
 ## Overlap of well-formed and valid
 
-If you have many constraints on data, and your application requires a valid document (and not merely a well formed one), then it is sometimes possible to write the parser to do validation _during_ parsing.
+If you have many constraints on data, and your application requires a valid document (and not merely a well-formed one), then it may be possible to perform much of the validation _during_ parsing.
 
-For example, a "coordinate" property may require an array with exactly two numbers, representing longitude and latitude. In this case, a JSON Schema aware parser may reject a string with a message such as "Unexpected double quote on line 2 character 20; expecting an array", as if it were an illegal character.
+For example, a "coordinate" property may require an array with exactly two numbers, representing longitude and latitude. In this case, if a user provides a string instead, a JSON Schema aware parser may reject this before the end of the document has even been read, with a message such as "Unexpected double quote on line 2 character 20; expecting an array", as if it were an illegal character.
 
 In this case, there is little runtime distinction between being well-formed and valid. There is an academic distinction, the parser must still be a full JSON parser that can accommodate object keys appearing in any order; but it is one that can terminate parsing as soon as it knows the output will not be valid.
 
@@ -57,7 +57,7 @@ There's multiple ways to verify data consistency: far too many mechanisms to inc
 * Querying a database for a record with the given value
 * Sending a message to the referenced address, and verifying it was received
 
-In short, data consistency is tested by actually exercising the intended action. For looking up a user, you must actually query the users database. For testing an email address, you must actually send an email.
+In short, data consistency is tested by fully exercising the intended action. For looking up a user, you must actually query the users database. For testing an email address, you must actually send an email.
 
 ## Inference
 
@@ -66,7 +66,7 @@ The primary job of an inference engine is to determine additional data about a r
 It is the type used by RDF Schema and RDF's OWL.
 
 
-# I/O-dependent tests vs. compute-heavy tests
+# I/O-dependent tests vs. compute-only tests
 
 An important performance characteristic of JSON Schema validation is that it can be tested without relying on compute-blocking I/O operations (such as networking or filesystem). Excluding data consistency tests from the scope of JSON Schema validation has the effect of excluding tests that rely on I/O. For example, the tests that have to check a database to verify that a referenced ID exists.
 
@@ -76,7 +76,7 @@ Not all data consistency tests rely on I/O, however. Many applications simply wi
 
 2. Supporting all the different ways that people can implement same-document references would still be extremely complicated. This is functionality best left to an actual scripting language (like Lua or ECMAScript), rather than re-designing a new language in JSON.
 
-3. JSON Schema should not express a preference on the best way to validate references to data. And the mere existence of keyword may encourage people to change the structure of their JSON documents to be able to use it. It would be unfortunate if an application started embedding more data into JSON documents, because JSON Schema only supported compute tests and not I/O-dependent tests.
+3. JSON Schema should not express a preference on the best way to validate references to data. And the mere existence of a keyword may encourage people to change the structure of their JSON documents to be able to use it. It would be unfortunate if an application started embedding unnecessary data into JSON documents, because JSON Schema only supported compute tests and not I/O-dependent tests.
 
 
 # Context
