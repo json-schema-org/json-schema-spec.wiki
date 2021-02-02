@@ -15,7 +15,7 @@ It is entirely the intention of JSON to allow multiple different ways of encodin
 
 In some cases, this is necessary for application security. For example, you can backslash escape the slash character. This allows you to safely embed JSON inside `text/html`, by making it impossible to write a sequence that looks like a closing tag such as `</script>`—since it would be encoded as `<\/script>`.
 
-JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, the data is the same. If you need to test for how JSON is written (for example, to ensure that output is obfuscated to not look like valid HTML), this is instead a task for a linter.
+JSON Schema does not offer a way to distinguish or require one form or the other; since according to the application, the data is the same. If you need to test for how JSON is written (for example, to ensure that output uses the correct escapes, or that the output is optimized for a particular parser), this is instead a task for a linter.
 
 
 # Types of Validation
