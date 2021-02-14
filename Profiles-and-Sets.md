@@ -4,9 +4,9 @@ When dealing with classifications of items to categories, note the distinction o
 
 In JSON Schema, we can classify an instance as a member of a category in one of two ways:
 
-0. Sets - Every JSON Schema has an associated _set of valid instances_, the set of all JSON documents that are valid against the schema. In the case of `true` or `{}`, this is the same as the set of all JSON documents. In the case of `false` or `{not:{}}` or `{type:[]}`, this is an empty set.
+0. Sets - Every JSON Schema has an associated _set of valid instances_, the set of all JSON documents that are valid against the schema. In the case of `true` or `{}`, this is the same as the set of all JSON documents. In the case of `false` or `{not:{}}` or `{type:[]}`, this is the empty set.
 0. Collections - A collection is a closed set of documents. The collection defines which documents are a part of its collection. This is a similar behavior to _profiles_ below.
-0. Profiles - A profile is a set of documents with a _profile_ relationship to the profile. A JSON document has a profile only when explicitly indicated as such. A profile may additionally contain restrictions on what data the JSON document may have. That is, documents are only part of the profile when they say they are out-of-bounds.
+0. Profiles - A profile is a set of documents with a _profile_ relationship to the profile. A JSON document has a profile only when explicitly indicated as such. A profile may additionally contain restrictions on what data the JSON document may have. That is, you can assert that members of a profile must also valid against a schema.
 
 These forms of association exhibit different behaviors.
 
@@ -24,7 +24,7 @@ If X and Y are sets described by schemas, where Y is a subset of X, then any ins
 
 Profiles are similar in function to media types. A media type is a short, standardized string that associates with a string of octets to form a document. Profiles are somewhat more abstract as a concept.
 
-Profiles are often used to tell people they can treat the document a certain way, that they couldn't otherwise, even if it happened to otherwise look like a valid document. For example, a media type or profile lets people know if the document is executable or not -- an important security measure to ensure that plain text documents can't get executed as a program! (See also "polyglot programming" where a program is valid in two different languages, possibly one benign and one malicious)
+Profiles are often used to tell others that the document carries certain semantics that are only meaningful when talking about that subset of documents. For example, asserting that a document is about a person, and therefore will describe that person's name, contact information, etc. Using a profile tells you what the document _means_, rather than how the document is _structured_ (perhaps with ambiguous meanings). (See also "polyglot programming" where a program is valid in two different languages: often one benign, and one malicious.)
 
 An instance of a profile can determine how it is uniquely identified; frequently a URI is used as an identifier, and there can be multiple instances with identical data.
 
