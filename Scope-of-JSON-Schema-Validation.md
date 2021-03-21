@@ -41,23 +41,31 @@ In this case, there is little runtime distinction between being well-formed and 
 
 ## Structural
 
-In short, structural validation is concerned with describing the very most limits on what a document must conform to, including values that might become sensible in the future. For example, Elbonia is not a country right now, but it's feasible that a country named Elbonia could form some time in the future. Therefore, it would not make sense to hard-code a list of countries as part of structural validation.
+In short, structural validation is concerned with setting the minimum standards required in order to make the document meaningful. Structural validation permits values that are obviously correct, since they might become sensible in the future. For example, Elbonia is not a country right now, but it's feasible that a country named Elbonia could form some time in the future. Therefore, it would not make sense to hard-code a list of countries as part of structural validation.
 
 Formally, structural validation is concerned with placing assertions on a single value. For example, "Value is greater than zero", "Value is an array", "Value is nonempty", or "Value has property with key `name`".
 
 
-## Consistency
+## Referential Integrity & consistency
 
-Consistency validation ensures that references between data makes sense. For example, "Value is an ID string found in the users database", "Value A is less than value B", or "Value is an ID number that must be distinct from other ID numbers".
+Referential integrity validation ensures that identifiers in a document reference something that actually exists. For example, "Value is an ID string found in the users database", or "Value is an ID number that must be distinct from other ID numbers".
 
-There's multiple ways to verify data consistency: far too many mechanisms to incorporate into JSON Schema. Validating data consistency may involve:
+There's multiple ways to verify referential integrity: far too many mechanisms to incorporate into JSON Schema. Validating data consistency may involve:
 
 * Scanning the rest of the document for a referenced value
 * Making a network request for a referenced document
 * Querying a database for a record with the given value
 * Sending a message to the referenced address, and verifying it was received
 
-In short, data consistency is tested by fully exercising the intended action. For looking up a user, you must actually query the users database. For testing an email address, you must actually send an email.
+In short, referential integrity is tested by exercising the intended query. For looking up a user, you must actually query the users database. For testing an email address, you must actually send an email.
+
+
+## Application Logic
+
+Application Logic (also called business logic) includes assertions to enforce more complicated application rules, including rules that relate two parts of the document together. For example, “Verify that the date in `"age"` at least 18 years ago” or “Verify that `"max"` is greater or equal to `"min"`”.
+
+In general, a complete programming language is required to implement application logic. Referential integrity can be considered a type of application logic.
+
 
 ## Inference
 
